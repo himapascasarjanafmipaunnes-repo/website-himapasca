@@ -22,7 +22,10 @@ export default defineConfig({
 			DB: bindings.d1({
 				id: 'ce858338-617f-49bc-a5f9-f208f84a3e38',
 				name: 'website-himapasca-db'
-			})
+			}),
+			BETTER_AUTH_SECRET: bindings.secret(),
+			GOOGLE_CLIENT_ID: bindings.secret(),
+			GOOGLE_CLIENT_SECRET: bindings.secret()
 		}
 	}
 });

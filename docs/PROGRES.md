@@ -2,49 +2,52 @@
 
 ## Status saat ini
 
-- **Tahap aktif:** **Tahap 1: Fondasi** selesai dan terverifikasi; siap melanjutkan ke **Tahap 2: Database dan login**.
-- **Terakhir diperbarui:** 24 Desember 2026 (Antigravity).
+- **Tahap aktif:** **Tahap 2: Database dan login** (implementasi & seluruh verifikasi lokal selesai di branch `tahap-2-database-login`; menunggu persetujuan pemilik proyek untuk migrasi database D1 produksi, unggah secret Worker produksi, merge PR #2, dan deploy Tahap 2 ke `workers.dev`).
+- **Terakhir diperbarui:** 25 Desember 2026 (Antigravity).
 - **Repositori publik:** https://github.com/himapascasarjanafmipaunnes-repo/website-himapasca
 - **Alamat sementara (`workers.dev`):** https://website-himapasca.pascafmipaunnes.workers.dev
 
 ## Apa yang sudah selesai
 
-### Persiapan & Penyelarasan Spesifikasi
+### Tahap 1: Fondasi (Selesai & Tergabung di `main` via PR #1)
 
-- Audit seluruh dokumen spesifikasi (`AGENTS.md` dan `docs/01` s.d. `docs/05`) terhadap dokumentasi resmi per Desember 2026 melalui Context7 dan Cloudflare Docs.
-- Penyelarasan `docs/03-arah-desain.md` (mengunci keenam token warna gelap pendamping), `docs/02-skema-database.md` (aturan `cf d1 migrations apply --local`, extension Tiptap 3 eksplisit, pengecualian `@jsquash/webp` dari `optimizeDeps` Vite dan CSP `'wasm-unsafe-eval'`, serta `cache: { enabled: true }` + `cache.purge()`), `docs/05-zero-regression.md` (visual snapshot lokal di macOS tanpa Docker), dan `AGENTS.md` (`src/env.ts` dengan `defineEnvVars`).
+- [x] Situs terbuka di `https://website-himapasca.pascafmipaunnes.workers.dev` dan `vite preview` (Version ID final Tahap 1 dari `main`: `836e343a-f323-4a31-8949-f8ae90b4ae63`, startup 13 ms).
+- [x] `/robots.txt` menolak semua (`Disallow: /`) dan seluruh halaman memuat `<meta name="robots" content="noindex, nofollow">` serta `X-Robots-Tag: noindex, nofollow`.
+- [x] `npm run check:all` lulus lokal & CI hijau (Run `51618150713`, `51619336532`), termasuk bukti uji gagal sengaja membuat CI merah (Run `51618962462`) lalu dipulihkan (`b319ea9`).
+- [x] Uji rollback nyata v2 (`e060c6ec-adff-47fc-8a0a-3adb60586d97`) → v1 (`5e2e93dd-70a9-4373-9ed9-45c1910f2ea0`, Deployment ID `0633acf0-0bec-43f5-9211-8208b0d4968f`) terverifikasi.
+- [x] Header default semua respons `Cache-Control: private, no-store`.
 
-### Tahap 1: Fondasi
+### Pemberesan Review Tahap 1 & Tahap 2: Database dan login (Branch `tahap-2-database-login`)
 
-- [x] **Situs terbuka di alamat `workers.dev` dan di `vite preview`.**
-  - Live URL: `https://website-himapasca.pascafmipaunnes.workers.dev` merespons `HTTP/2 200` (beranda utuh tanpa logo/foto, font lokal **Schibsted Grotesk**, 9 token warna terkunci, navigasi utama, menu ponsel `<details>/<summary>` "Menu", footer `--tinta` dengan tautan "Masuk pengurus", halaman 404 "Halaman ini tidak ada." beserta tautan Kegiatan/Berita/Kontak).
-  - Lokal `vite preview` (`http://localhost:4173`) diverifikasi otomatis oleh 12 tes E2E Playwright (Chromium & WebKit) serta 4 tangkapan layar pembanding (`320x800` dan `1440x900`).
-- [x] **`robots.txt` menolak semua dan halaman memuat `noindex`.**
-  - `GET /robots.txt` di lokal dan `workers.dev` mengembalikan `HTTP/2 200` dengan isi `User-agent: *` dan `Disallow: /`.
-  - Seluruh halaman HTML memuat `<meta name="robots" content="noindex, nofollow" />` dan header respons `X-Robots-Tag: noindex, nofollow`.
-- [x] **`npm run check:all` berjalan di komputer dan di GitHub Actions. Satu tes yang sengaja digagalkan terbukti membuat pemeriksaan merah.**
-  - Lokal `npm run check:all`: lulus penuh (`svelte-check` 0 error/0 warning, `prettier --check .`, `eslint .`, `cf build`, `vitest run` 2 file / 3 tes termasuk integrasi binding D1 lokal di `workerd`, Playwright E2E 12/12 passed di Chromium & WebKit, dan Playwright visual 4/4 passed).
-  - GitHub Actions PR #1 lulus hijau (Run ID `51618150713`: https://github.com/himapascasarjanafmipaunnes-repo/website-himapasca/actions/runs/51618150713).
-  - Uji kegagalan sengaja (`cfa425c`, mengubah ekspektasi `timezone` pada `tests/unit/site.test.ts`): GitHub Actions terbukti berubah merah (`conclusion: failure`, Run ID `51618962462`: https://github.com/himapascasarjanafmipaunnes-repo/website-himapasca/actions/runs/51618962462), kemudian dipulihkan lewat `git revert` (`b319ea9`).
-- [x] **Rollback ke versi Worker sebelumnya sudah dicoba dan perintahnya dicatat.**
-  - Deploy v1 (`Tahap 1 fondasi v1`): Version ID `5e2e93dd-70a9-4373-9ed9-45c1910f2ea0` (startup 19 ms).
-  - Deploy v2 (`Tahap 1 fondasi v2 (uji rollback)`): Version ID `e060c6ec-adff-47fc-8a0a-3adb60586d97` (startup 29 ms).
-  - Rollback nyata dari v2 kembali ke v1 berhasil dibuat dengan Deployment ID `0633acf0-0bec-43f5-9211-8208b0d4968f` (100% trafik kembali ke `5e2e93dd-70a9-4373-9ed9-45c1910f2ea0`), dan live URL terverifikasi normal (`HTTP/2 200`).
-- [x] **Header default semua respons adalah `private, no-store`.**
-  - Terverifikasi lewat `curl -sSi` pada `workers.dev` dan tes Playwright untuk `/`, `/robots.txt`, serta `/halaman-tidak-ada` (404): semuanya mengirim `cache-control: private, no-store` (`cf-cache-status: BYPASS`).
+- [x] **Proteksi branch `main`:** GitHub Repository Ruleset `#30444927` (`Lindungi branch main`) aktif: wajib lewat Pull Request (0 approval), wajib status check `check` hijau, blokir force-push dan penghapusan branch.
+- [x] **Penjaga cache ketat & header keamanan dimajukan (`src/hooks.server.ts`):** Daftar eksplisit `PUBLIC_CACHEABLE_ROUTE_IDS`; semua rute `/admin*`, `/api*`, status `>= 400`, respons dengan `Set-Cookie`, dan rute di luar daftar dipaksa `Cache-Control: private, no-store` walaupun handler di bawahnya mencoba menyetel `public`. Memasang `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY`, dan `Content-Security-Policy: frame-ancestors 'none'` pada seluruh respons.
+- [x] **Fallback galat statis (`src/error.html`):** Berbahasa Indonesia dengan warna situs ketika root `+layout.server.ts` gagal membaca D1.
+- [x] **Skrip migrasi lokal aman (`package.json`):** Hanya menyediakan `db:generate`, `db:migrate:local` (wajib `--local`), dan `db:seed:local` — tidak ada skrip migrasi otomatis ke produksi.
+- [x] **Penyelarasan spesifikasi:** Memperbarui `AGENTS.md` (cakupan himpunan pascasarjana se-FMIPA UNNES lintas 9 Prodi Magister & Doktor), `docs/02-skema-database.md` (`divisions.kind`, `board_members.study_program`, dan batas umur cache terhadap transisi status kegiatan), serta `docs/03-arah-desain.md` (`2.25rem` batas bawah judul beranda beserta alasan matematis layar 320 px).
+- [x] **Skema lengkap Drizzle ORM + Better Auth CLI + Migrasi SQL (`migrations/0000_loose_stick.sql`):** 13 tabel aplikasi + 4 tabel Better Auth (`user`, `session`, `account`, `verification` dibuat via `@better-auth/cli`, tanpa kolom peran di `user`), seluruh indeks termasuk partial unique index `periods_single_current_idx` (`WHERE "periods"."is_current" = 1`).
+- [x] **Seed data lokal idempoten (`scripts/seed-local.mjs`):** Seluruh data contoh berawalan `[Contoh]` (mencakup 9 Program Studi Pascasarjana FMIPA UNNES, kanal kontak Email/Instagram/YouTube contoh, profil, kegiatan, berita, dan akun uji `@example.org`).
+- [x] **Autentikasi Better Auth Google OAuth + Whitelist & `/admin/akses`:**
+  - Google OAuth saja (`emailAndPassword: false`, scope `openid`, `email`, `profile`), hook `user.create.before` & `session.create.before` menolak email di luar whitelist aktif atau belum terverifikasi tanpa membuat baris di `user`.
+  - Halaman `/admin/masuk` (1 tombol `"Masuk dengan Google"`, menampilkan pesan penolakan `"Email [alamat] belum terdaftar sebagai pengurus. Minta admin IT menambahkannya."` via cookie `HttpOnly` pendek tanpa menyimpan baris `user`), `/admin` ringkasan, `/admin/keluar`, dan `/admin/akses` khusus peran `it` dengan `audit_log` dan pelindung Admin IT aktif terakhir.
+- [x] **Verifikasi penuh lokal (`npm run check:all`):**
+  - `svelte-check`: 0 error, 0 warning.
+  - `prettier --check .` & `eslint .`: 0 error, 0 warning.
+  - `cf build`: berhasil.
+  - `vitest run`: **4/4 file, 16/16 tes lulus** di `workerd` (`site.test.ts` 6, `d1.test.ts` 3, `migrations.test.ts` 3, `auth-access.test.ts` 4 — menguji email luar whitelist ditolak & 0 baris `user`, penonaktifan menghapus sesi & memutus akses, proteksi Admin IT terakhir, `audit_log`, dan penjaga header cache).
+  - `playwright test` E2E: **22/22 tes lulus** (11 Chromium + 11 WebKit — mencakup alur `/admin/masuk`, cookie penolakan, `editor` mendapat 403 pada GET & POST `/admin/akses`, `it` menambah & menonaktifkan pengurus sehingga sesi browser langsung terputus, serta penolakan menonaktifkan/menurunkan Admin IT terakhir).
+  - `playwright test` visual: **4/4 tangkapan layar lulus** (diperbarui untuk teks identitas `Himpunan Mahasiswa Pascasarjana FMIPA UNNES` / `Hima Pasca FMIPA`).
 
 ## Keputusan yang diambil
 
-1. **Palet warna dikunci** di `docs/03-arah-desain.md` untuk Tahap 1 ke atas.
-2. **Visual regression (`playwright.visual.config.ts`) dijalankan lokal di macOS** tanpa Docker, sedangkan GitHub Actions (`ubuntu-latest`) menjalankan lima lapis lainnya lewat `npm run check:ci` (tipe, lint, build, Vitest unit + D1 lokal, dan Playwright E2E Chromium + WebKit).
-3. **SvelteKit 3.7.0 + TypeScript 6.0.x + ESLint 9:** Memakai `typescript@^6.0.0` agar memenuhi `peerDependencies` `@sveltejs/kit@3.7.0` (`^6.0.0 || ^7.1.0`) sekaligus `typescript-eslint@8.77.0` (`<6.1.0`); `tsconfig.json` mewarisi `"$app/tsconfig"`; `Handle` diimpor dari `@sveltejs/kit/hooks`; impor internal memakai jalur relatif karena `$lib` tidak otomatis tercantum pada `paths` bawaan SvelteKit 3.
-4. **Menu ponsel tanpa JavaScript:** Memakai elemen HTML asli `<details>` dan `<summary>` bertuliskan "Menu" (tinggi minimal 44 px) ditambah penutup tombol `Escape` saat JavaScript aktif, sehingga navigasi ponsel bekerja penuh baik dengan maupun tanpa JavaScript.
-5. **Pengamanan repositori publik:** Identitas commit lokal dikunci ke alamat `noreply` akun GitHub himpunan, `.gitignore` mengecualikan `.DS_Store`, `.env*`, `.dev.vars*`, `.cloudflare/`, dan dump `*.sql` di luar `migrations/`, `cloudflare.config.ts` tidak memuat `accountId` maupun `entrypoint` manual, dan workflow CI menggunakan izin minimal `contents: read`.
-6. **Infrastruktur Cloudflare Tahap 1:** Worker bernama `website-himapasca` di subdomain `pascafmipaunnes.workers.dev`, terhubung ke database D1 `website-himapasca-db` (region `APAC`, UUID `ce858338-617f-49bc-a5f9-f208f84a3e38`), dengan `cache.enabled: true` dan `observability` (logs + traces) aktif.
+1. **Identitas & Struktur Pascasarjana FMIPA UNNES:** `divisions` mendukung `kind` (`division` | `study_program`) untuk menampung 7 Prodi Magister dan 2 Prodi Doktor FMIPA UNNES (masing-masing dengan Ketua & Anggota) di samping pengurus inti dan divisi, serta kolom opsional `board_members.study_program`.
+2. **Pengamanan Kredensial Google OAuth:** Pola `client_secret*.json` dan `*credentials*.json` ditambahkan ke `.gitignore`; seluruh rahasia OAuth dan `BETTER_AUTH_SECRET` lokal hanya berada di `.dev.vars` / `.env.local` (di-gitignore), dan CI memakai nilai dummy khusus uji lokal.
+3. **Pengujian Sesi E2E Tanpa Backdoor Produksi:** Tes Playwright membuat baris `admin_access`, `user`, dan `session` langsung di D1 lokal lewat `cf d1 raw --local` dan menandatangani cookie `better-auth.session_token` di `tests/helpers/e2e-session.ts` memakai HMAC-SHA256 identik dengan `better-auth`, sehingga kode produksi bebas jalan pintas login.
 
 ## Apa yang belum dikerjakan
 
-- [ ] **Tahap 2: Database dan login** (skema Drizzle ORM, migrasi D1, data contoh `[Contoh]`, Better Auth Google OAuth, whitelist `admin_access`, `/admin/masuk`, `/admin/akses`, serta tes hak akses).
+- [ ] **Penutupan Tahap 2 di Produksi (menunggu persetujuan pemilik proyek):**
+  - Merge PR #2 ke `main`, ekspor & migrasi D1 produksi (`website-himapasca-db`), seed baris awal `site_settings` & Admin IT pertama himpunan di D1 produksi (tanpa data `[Contoh]`), unggah Worker secrets OAuth & `BETTER_AUTH_SECRET`, serta deploy Tahap 2 ke `workers.dev`.
+  - Verifikasi pengisian `Authorized redirect URIs` di Google Cloud Console oleh pemilik proyek.
 - [ ] **Tahap 3: Admin konten dan media**
 - [ ] **Tahap 4: Halaman publik**
 - [ ] **Tahap 5: Cache, aksesibilitas, dan mesin pencari**
@@ -53,14 +56,19 @@
 ## Perintah untuk menjalankan proyek
 
 ```bash
-# Pasang dependensi (gunakan npm ci di CI)
+# Pasang dependensi
 npm install
 npx playwright install chromium webkit
 
-# Pengembangan lokal (dengan simulasi D1 lokal)
-npm run dev
+# Salin .env.example ke .dev.vars lalu isi rahasia lokal
+cp .env.example .dev.vars
 
-# Bangun dan pratinjau produksi lokal di workerd
+# Migrasi dan data contoh lokal (WAJIB --local, tidak menyentuh produksi)
+npm run db:migrate:local
+npm run db:seed:local
+
+# Pengembangan lokal & pratinjau produksi lokal
+npm run dev
 npm run build
 npm run preview
 
@@ -68,10 +76,11 @@ npm run preview
 npm run check:all   # Lokal (termasuk tangkapan layar pembanding macOS)
 npm run check:ci    # Sama dengan yang dijalankan GitHub Actions
 
-# Deploy ke Cloudflare Workers
-npx cf deploy --message "deskripsi rilis"
+# Generate migrasi baru setelah mengubah src/lib/server/db/schema.ts
+npm run db:generate
 
-# Melihat daftar versi Worker dan melakukan rollback ke versi sebelumnya
+# Deploy & rollback Cloudflare Workers
+npx cf deploy --message "deskripsi rilis"
 npx cf workers versions list --worker website-himapasca
 npx cf workers deployments create \
   --worker website-himapasca \

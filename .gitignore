@@ -18,6 +18,8 @@ dist/
 !.env.example
 .dev.vars
 .dev.vars.*
+client_secret*.json
+*credentials*.json
 
 # Testing & Coverage
 playwright-report/

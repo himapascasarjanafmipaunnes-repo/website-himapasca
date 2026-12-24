@@ -60,7 +60,7 @@ Claude Code dan Antigravity memakai repo yang sama, bergantian.
 
 Pakai nilai sementara, simpan di `site_settings`, dan jangan menuliskannya langsung di komponen.
 
-- Nama resmi himpunan, singkatan, jurusan, dan nama kampus. Sementara: `Himpunan Mahasiswa [Jurusan]`.
+- Cakupan organisasi sudah ditetapkan sebagai himpunan pascasarjana se-FMIPA UNNES (lintas 9 Program Studi Magister dan Doktor). Nilai awal di `site_settings`: `Himpunan Mahasiswa Pascasarjana FMIPA UNNES` (singkatan sementara: `Hima Pasca FMIPA`); nama resmi final dan singkatannya tetap dapat diperbarui lewat `site_settings`.
 - Logo dan foto. Tampilan harus utuh tanpa keduanya.
 - Zona waktu kampus. Sementara: `Asia/Jakarta`.
 - Domain, dibeli paling akhir. Sementara: alamat `workers.dev`.

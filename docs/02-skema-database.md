@@ -56,7 +56,7 @@ admin_access ── user        (dicocokkan lewat email)
 | `starts_on`, `ends_on` | text | Tanggal |
 | `is_current` | integer | Indeks unik parsial `WHERE is_current = 1`, supaya hanya ada satu |
 
-**`divisions`**: `id`, `period_id` → periods, `name`, `description?`, `sort_order`. Divisi terikat periode karena susunannya bisa berubah tiap tahun.
+**`divisions`**: `id`, `period_id` → periods, `kind` (`division` atau `study_program`, default `division`), `name`, `description?`, `sort_order`. Divisi dan unit Program Studi (7 Magister S2 & 2 Doktor S3 se-FMIPA UNNES, masing-masing dengan Ketua dan Anggota) terikat periode karena susunannya bisa berubah tiap tahun.
 
 **`board_members`**
 
@@ -66,6 +66,7 @@ admin_access ── user        (dicocokkan lewat email)
 | `period_id` | text → periods | |
 | `division_id` | text ? → divisions | Kosong untuk pengurus inti |
 | `full_name`, `position` | text | |
+| `study_program` | text ? | Asal program studi pengurus |
 | `class_year` | integer ? | Angkatan |
 | `photo_media_id` | text ? → media | |
 | `sort_order` | integer | |
@@ -184,7 +185,7 @@ Semua URL media dibuat oleh satu fungsi, `mediaUrl(key)`. Untuk `body_html`, awa
 
 Pakai [Workers Cache](https://blog.cloudflare.com/workers-cache/) (`cache: { enabled: true }` di `cloudflare.config.ts`), yang tersedia di semua paket dan berjalan di `workers.dev`. Jangan memakai Cache API lama (`caches.default`).
 
-- Rute publik mengirim `Cache-Control: public` dengan umur cache bersama satu jam dan umur browser paling lama satu menit, ditambah `Cache-Tag`, serta tidak pernah mengirim `Set-Cookie`.
+- Rute publik mengirim `Cache-Control: public` dengan umur cache bersama paling lama satu jam dan umur browser paling lama satu menit, ditambah `Cache-Tag`, serta tidak pernah mengirim `Set-Cookie`. Untuk halaman yang memuat status kegiatan (`/`, `/kegiatan`, `/kegiatan/[slug]`), batasi umur cache bersama (`s-maxage`) ke `min(3600, detik_menuju_pergantian_status_berikutnya)` supaya tombol pendaftaran langsung hilang begitu kegiatan mulai.
 - Tag: `events`, `event-<id>`, `posts`, `post-<id>`, `board`, `profile`, `settings`. Beranda memakai `home`.
 - Setelah konten terbit, berubah, atau diarsipkan, hapus cache lewat `cache.purge({ tags: [...] })` dari `cloudflare:workers` dengan tag terkait dan `home`. Perubahan `site_settings` menghapus semuanya (`cache.purge({ purgeEverything: true })`).
 - Penghapusan cache yang gagal tidak membatalkan penyimpanan. Beri tahu admin: "Tersimpan. Perubahan mungkin baru terlihat dalam satu jam."
