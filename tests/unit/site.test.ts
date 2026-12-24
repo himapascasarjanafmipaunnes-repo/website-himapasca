@@ -8,7 +8,7 @@ describe('getSiteSettings', () => {
 		expect(settings.orgName).toBe('Himpunan Mahasiswa [Jurusan]');
 		expect(settings.shortName).toBe('HM [Jurusan]');
 		expect(settings.description).toBe('Himpunan mahasiswa [jurusan] di FMIPA [kampus].');
-		expect(settings.timezone).toBe('UTC');
+		expect(settings.timezone).toBe('Asia/Jakarta');
 		expect(settings.logoMediaId).toBeNull();
 		expect(settings.address).toBeNull();
 		expect(settings.mapUrl).toBeNull();
