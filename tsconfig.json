@@ -1,0 +1,8 @@
+{
+	"extends": "$app/tsconfig",
+	"compilerOptions": {
+		"strict": true
+	},
+	"include": ["src", "tests", ".cloudflare/types", "*"],
+	"exclude": ["src/service-worker"]
+}

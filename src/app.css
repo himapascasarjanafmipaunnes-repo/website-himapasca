@@ -1,0 +1,290 @@
+@import '@fontsource-variable/schibsted-grotesk';
+@import '@fontsource-variable/schibsted-grotesk/wght-italic.css';
+
+:root {
+	/* Token warna terkunci */
+	--biru: #a2d2ff;
+	--putih: #fef9ef;
+	--kuning: #fee440;
+	--tinta: #14213d;
+	--tautan: #1d4e89;
+	--redup: #4a5568;
+	--garis: #5f6c84;
+	--galat: #a61b1b;
+	--berhasil: #1f6b45;
+
+	/* Tipografi */
+	--font-utama: 'Schibsted Grotesk Variable', 'Schibsted Grotesk', sans-serif;
+	--ukuran-tanggal: clamp(7rem, 24vw, 18rem);
+	--ukuran-beranda: clamp(2.25rem, 9vw, 8rem);
+	--ukuran-halaman: clamp(2.25rem, 6vw, 4.5rem);
+	--ukuran-bagian: 1.75rem;
+	--ukuran-artikel: 1.125rem;
+	--ukuran-antarmuka: 1rem;
+	--ukuran-keterangan: 0.9375rem;
+
+	/* Tata letak dan jarak (kelipatan 8) */
+	--lebar-maks: 1280px;
+	--tepi-halaman: 20px;
+	--jarak-bagian: 64px;
+	--jarak-kolom: 16px;
+	--radius-bidang: 0px;
+	--radius-kontrol: 4px;
+	--transisi-cepat: 150ms ease;
+}
+
+@media (min-width: 768px) {
+	:root {
+		--tepi-halaman: 48px;
+		--jarak-bagian: 120px;
+		--jarak-kolom: 24px;
+	}
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	background-color: var(--putih);
+	color: var(--tinta);
+	font-family: var(--font-utama);
+	font-size: 100%;
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	min-height: 100dvh;
+	display: flex;
+	flex-direction: column;
+	background-color: var(--putih);
+	color: var(--tinta);
+	font-family: var(--font-utama);
+	font-size: var(--ukuran-antarmuka);
+	font-weight: 400;
+	line-height: 1.5;
+}
+
+main {
+	flex: 1 0 auto;
+}
+
+img,
+picture,
+svg {
+	display: block;
+	max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure,
+blockquote {
+	margin: 0;
+}
+
+a {
+	color: var(--tautan);
+	text-decoration: underline;
+	text-underline-offset: 0.16em;
+	text-decoration-thickness: 1px;
+	transition:
+		color var(--transisi-cepat),
+		background-color var(--transisi-cepat),
+		text-decoration-thickness var(--transisi-cepat);
+}
+
+a:hover {
+	text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+	outline: 3px solid var(--tinta);
+	outline-offset: 2px;
+}
+
+footer :focus-visible {
+	outline-color: var(--kuning);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}
+
+/* Skip link untuk navigasi keyboard */
+.skip-link {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+	position: fixed;
+	top: 16px;
+	left: 16px;
+	z-index: 100;
+	width: auto;
+	height: auto;
+	margin: 0;
+	overflow: visible;
+	clip-path: none;
+	white-space: normal;
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 8px 16px;
+	background-color: var(--kuning);
+	color: var(--tinta);
+	border: 1px solid var(--tinta);
+	border-radius: var(--radius-kontrol);
+	font-weight: 600;
+	text-decoration: none;
+}
+
+/* Grid 12 kolom dan kontainer */
+.container {
+	width: 100%;
+	max-width: var(--lebar-maks);
+	margin-inline: auto;
+	padding-inline: var(--tepi-halaman);
+}
+
+.grid-12 {
+	display: grid;
+	grid-template-columns: repeat(12, minmax(0, 1fr));
+	column-gap: var(--jarak-kolom);
+}
+
+.section {
+	padding-block: var(--jarak-bagian);
+}
+
+/* Skala tipografi */
+.date-figure {
+	font-size: var(--ukuran-tanggal);
+	font-weight: 700;
+	line-height: 0.8;
+	font-variant-numeric: tabular-nums;
+}
+
+.hero-title {
+	font-size: var(--ukuran-beranda);
+	font-weight: 700;
+	line-height: 0.95;
+	text-align: left;
+	overflow-wrap: break-word;
+	word-break: normal;
+}
+
+.page-title {
+	font-size: var(--ukuran-halaman);
+	font-weight: 700;
+	line-height: 1;
+	text-align: left;
+	overflow-wrap: break-word;
+	word-break: normal;
+}
+
+.section-title {
+	font-size: var(--ukuran-bagian);
+	font-weight: 600;
+	line-height: 1.2;
+	text-align: left;
+}
+
+.prose {
+	font-size: var(--ukuran-artikel);
+	font-weight: 400;
+	line-height: 1.65;
+	max-width: 68ch;
+}
+
+.caption {
+	font-size: var(--ukuran-keterangan);
+	font-weight: 400;
+	line-height: 1.45;
+	color: var(--redup);
+}
+
+/* Tombol dan kontrol dasar */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 44px;
+	padding: 8px 16px;
+	font-family: inherit;
+	font-size: var(--ukuran-antarmuka);
+	font-weight: 600;
+	line-height: 1.25;
+	border: 1px solid var(--tinta);
+	border-radius: var(--radius-kontrol);
+	text-decoration: none;
+	cursor: pointer;
+	transition:
+		background-color var(--transisi-cepat),
+		color var(--transisi-cepat),
+		border-color var(--transisi-cepat);
+}
+
+.btn-primary {
+	background-color: var(--kuning);
+	color: var(--tinta);
+}
+
+.btn-primary:hover {
+	background-color: var(--tinta);
+	color: var(--putih);
+}
+
+.btn-on-yellow {
+	background-color: var(--tinta);
+	color: var(--putih);
+}
+
+.btn-on-yellow:hover {
+	background-color: var(--putih);
+	color: var(--tinta);
+}
+
+.btn-secondary {
+	background-color: var(--putih);
+	color: var(--tinta);
+}
+
+.btn-secondary:hover {
+	background-color: var(--tinta);
+	color: var(--putih);
+}
+
+input,
+textarea,
+select {
+	font-family: inherit;
+	font-size: var(--ukuran-antarmuka);
+	line-height: 1.5;
+	color: var(--tinta);
+	background-color: var(--putih);
+	border: 1px solid var(--garis);
+	border-radius: var(--radius-kontrol);
+}
