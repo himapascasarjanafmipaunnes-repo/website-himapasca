@@ -1,0 +1,33 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+
+# Dependencies
+node_modules/
+
+# Build & Framework Output
+.svelte-kit/
+build/
+dist/
+.cloudflare/
+.wrangler/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+
+# Testing & Coverage
+playwright-report/
+test-results/
+blob-report/
+playwright/.cache/
+coverage/
+*.log
+
+# SQL Dumps / Backups (exclude database exports outside migrations)
+*.sql
+!migrations/*.sql
+!migrations/**/*.sql
