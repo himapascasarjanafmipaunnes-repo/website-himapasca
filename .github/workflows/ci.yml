@@ -30,5 +30,19 @@ jobs:
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium webkit
 
+      - name: Create dummy local .dev.vars for CI
+        run: |
+          cat <<'EOF' > .dev.vars
+          BETTER_AUTH_SECRET=ci-dummy-better-auth-secret-minimum-32-characters-long
+          GOOGLE_CLIENT_ID=ci-dummy-google-client-id.apps.googleusercontent.com
+          GOOGLE_CLIENT_SECRET=ci-dummy-google-client-secret
+          PUBLIC_MEDIA_BASE_URL=
+          EOF
+
+      - name: Apply local D1 migrations and seed sample data
+        run: |
+          CI=true npm run db:migrate:local
+          npm run db:seed:local
+
       - name: Run CI checks
         run: npm run check:ci

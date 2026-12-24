@@ -1,8 +1,9 @@
+import { env } from 'cloudflare:workers';
 import type { LayoutServerLoad } from './$types';
-import { getSiteSettings } from '../lib/server/site';
+import { loadSiteSettings } from '../lib/server/site';
 
-export const load: LayoutServerLoad = () => {
+export const load: LayoutServerLoad = async () => {
 	return {
-		site: getSiteSettings()
+		site: await loadSiteSettings(env.DB)
 	};
 };

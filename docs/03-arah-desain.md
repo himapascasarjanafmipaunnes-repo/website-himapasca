@@ -61,7 +61,7 @@ Satu keluarga huruf: **Schibsted Grotesk** (lisensi OFL), disimpan di situs send
 | Peran | Ukuran | Tebal | Tinggi baris |
 | :- | :- | :- | :- |
 | Angka tanggal | `clamp(7rem, 24vw, 18rem)` | 700 | 0,8 |
-| Nama himpunan di beranda | `clamp(2.75rem, 9vw, 8rem)` | 700 | 0,95 |
+| Nama himpunan di beranda | `clamp(2.25rem, 9vw, 8rem)` | 700 | 0,95 |
 | Judul halaman | `clamp(2.25rem, 6vw, 4.5rem)` | 700 | 1,0 |
 | Judul bagian | `1.75rem` | 600 | 1,2 |
 | Isi artikel | `1.125rem` | 400 | 1,65 |
@@ -70,7 +70,7 @@ Satu keluarga huruf: **Schibsted Grotesk** (lisensi OFL), disimpan di situs send
 
 - Lebar baris artikel maksimal 68 karakter.
 - Huruf kapital biasa seperti dalam kalimat. Jangan memakai kapital semua, spasi huruf renggang, atau huruf monospace sebagai hiasan.
-- Judul rata kiri. Uji dengan nama himpunan yang panjang, misalnya "Himpunan Mahasiswa Matematika dan Ilmu Pengetahuan Alam", pada lebar 320 px.
+- Judul rata kiri. Batas bawah `2.25rem` (36 px) menjaga kata panjang seperti "Pengetahuan" atau "Pascasarjana" muat utuh dalam ruang 280 px pada layar 320 px (tepi 20 px) tanpa memotong kata di tengah atau meluber. Uji dengan nama himpunan yang panjang, misalnya "Himpunan Mahasiswa Matematika dan Ilmu Pengetahuan Alam", pada lebar 320 px.
 
 ## Tata letak
 

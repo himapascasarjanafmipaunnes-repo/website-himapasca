@@ -1,6 +1,13 @@
 import process from 'node:process';
 import { expect, test } from '@playwright/test';
 
+function expectSecurityHeaders(headers: Record<string, string>) {
+	expect(headers['x-content-type-options']).toBe('nosniff');
+	expect(headers['referrer-policy']).toBe('strict-origin-when-cross-origin');
+	expect(headers['x-frame-options']).toBe('DENY');
+	expect(headers['content-security-policy']).toContain("frame-ancestors 'none'");
+}
+
 test.describe('Tahap 1: Fondasi', () => {
 	test('beranda mengirim header keamanan cache/robots, konten utama utuh, dan tautan admin di footer', async ({
 		page
@@ -9,14 +16,16 @@ test.describe('Tahap 1: Fondasi', () => {
 
 		expect(response).not.toBeNull();
 		expect(response!.status()).toBe(200);
-		expect(response!.headers()['cache-control']).toBe('private, no-store');
-		expect(response!.headers()['x-robots-tag']).toContain('noindex');
+		const headers = response!.headers();
+		expect(headers['cache-control']).toBe('private, no-store');
+		expect(headers['x-robots-tag']).toContain('noindex');
+		expectSecurityHeaders(headers);
 
 		const robotsMeta = page.locator('meta[name="robots"]');
 		await expect(robotsMeta).toHaveAttribute('content', /noindex/i);
 
 		await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-			'Himpunan Mahasiswa [Jurusan]'
+			'Himpunan Mahasiswa Pascasarjana FMIPA UNNES'
 		);
 		await expect(page.locator('body')).not.toContainText(/belum ada data/i);
 
@@ -36,8 +45,10 @@ test.describe('Tahap 1: Fondasi', () => {
 		const response = await request.get('/robots.txt');
 
 		expect(response.status()).toBe(200);
-		expect(response.headers()['cache-control']).toBe('private, no-store');
-		expect(response.headers()['x-robots-tag']).toContain('noindex');
+		const headers = response.headers();
+		expect(headers['cache-control']).toBe('private, no-store');
+		expect(headers['x-robots-tag']).toContain('noindex');
+		expectSecurityHeaders(headers);
 
 		const body = await response.text();
 		expect(body).toContain('User-agent: *');
@@ -51,8 +62,10 @@ test.describe('Tahap 1: Fondasi', () => {
 
 		expect(response).not.toBeNull();
 		expect(response!.status()).toBe(404);
-		expect(response!.headers()['cache-control']).toBe('private, no-store');
-		expect(response!.headers()['x-robots-tag']).toContain('noindex');
+		const headers = response!.headers();
+		expect(headers['cache-control']).toBe('private, no-store');
+		expect(headers['x-robots-tag']).toContain('noindex');
+		expectSecurityHeaders(headers);
 
 		await expect(page.getByText('Halaman ini tidak ada.')).toBeVisible();
 

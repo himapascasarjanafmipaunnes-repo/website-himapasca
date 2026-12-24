@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="id">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="robots" content="noindex, nofollow" />
+		<title>Situs sedang bermasalah</title>
+		<style>
+			*,
+			*::before,
+			*::after {
+				box-sizing: border-box;
+			}
+
+			html,
+			body {
+				margin: 0;
+				min-height: 100%;
+				background-color: #fef9ef;
+				color: #14213d;
+				font-family:
+					system-ui,
+					-apple-system,
+					BlinkMacSystemFont,
+					'Segoe UI',
+					sans-serif;
+				font-size: 16px;
+				line-height: 1.5;
+			}
+
+			main {
+				max-width: 720px;
+				margin: 0 auto;
+				padding: 64px 20px;
+			}
+
+			.status {
+				margin: 0 0 16px;
+				font-size: 1.125rem;
+				font-weight: 700;
+			}
+
+			h1 {
+				margin: 0 0 32px;
+				font-size: clamp(2rem, 6vw, 3.25rem);
+				font-weight: 700;
+				line-height: 1.1;
+				overflow-wrap: break-word;
+			}
+
+			a {
+				display: inline-flex;
+				align-items: center;
+				min-height: 44px;
+				padding: 8px 16px;
+				background-color: #fee440;
+				color: #14213d;
+				border: 1px solid #14213d;
+				border-radius: 4px;
+				font-weight: 600;
+				text-decoration: none;
+			}
+
+			a:hover {
+				background-color: #14213d;
+				color: #fef9ef;
+			}
+
+			a:focus-visible {
+				outline: 3px solid #14213d;
+				outline-offset: 2px;
+			}
+		</style>
+	</head>
+	<body>
+		<main>
+			<p class="status">Galat %sveltekit.status%</p>
+			<h1>Situs sedang bermasalah. Coba muat ulang beberapa menit lagi.</h1>
+			<a href="/">Kembali ke beranda</a>
+		</main>
+	</body>
+</html>
